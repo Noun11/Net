@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Expert | Network Security Professional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, monospace;
+            background: #0a0e1a;
+            color: #e6edf3;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Natural Blurred Background */
+        .bg-natural {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: url('https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            filter: blur(12px);
+            transform: scale(1.05);
+        }
+
+        /* Dark overlay */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(10, 14, 26, 0.85);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Admin Toggle */
+        .admin-toggle {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 255, 255, 0.2);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 50px;
+            padding: 0.6rem 1.2rem;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 0.8rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            color: #00ffff;
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 255, 255, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(0, 255, 255, 0); }
+        }
+
+        .admin-toggle:hover {
+            background: rgba(0, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: rgba(10, 14, 26, 0.98);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid rgba(0, 255, 255, 0.3);
+            z-index: 1000;
+            transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            padding: 2rem;
+            overflow-y: auto;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .admin-panel.open {
+            right: 0;
+        }
+
+        /* Profile Header */
+        .profile-header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            background: rgba(15, 25, 45, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 255, 255, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .main-profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #00ffff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+            margin-bottom: 1rem;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .main-profile-img:hover {
+            transform: scale(1.08) rotate(5deg);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+        }
+
+        /* --- ANIMATED TYPEWRITER TEXT --- */
+        .profile-info h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 0.2rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .profile-info h1 .text-content {
+            background: linear-gradient(to right, #ffffff, #00ffff, #0066ff, #00ffff, #ffffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: cyberGradient 4s linear infinite;
+            filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.4));
+        }
+
+        .profile-info h1 .cursor {
+            color: #00ffff;
+            font-weight: 100;
+            margin-left: 2px;
+            animation: blink 0.8s step-end infinite;
+            text-shadow: 0 0 10px #00ffff;
+        }
+
+        @keyframes cyberGradient {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .title {
+            font-size: 1.1rem;
+            color: #00ffff;
+            font-weight: 500;
+            margin: 0.5rem 0;
+            letter-spacing: 1px;
+        }
+
+        .location {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #8b9dc3;
+            font-size: 0.9rem;
+            background: rgba(0, 255, 255, 0.05);
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        .bio-text {
+            color: #cbd5e6;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            max-width: 90%;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .security-badge {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: #00ffff;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: rgba(15, 25, 45, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(0, 255, 255, 0.15);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .stat-card:hover {
+            background: rgba(15, 25, 45, 0.8);
+            border-color: rgba(0, 255, 255, 0.5);
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 255, 255, 0.15);
+        }
+
+        .stat-card .edit-icon {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.8rem;
+            color: #00ffff;
+        }
+
+        .stat-card:hover .edit-icon {
+            opacity: 1;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #00ffff;
+            cursor: pointer;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #8b9dc3;
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            border-left: 4px solid #00ffff;
+            padding-left: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #fff;
+        }
+
+        .add-skill-btn {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            color: #00ffff;
+            transition: all 0.3s;
+        }
+
+        .add-skill-btn:hover {
+            background: #00ffff;
+            color: #0a0e1a;
+            transform: scale(1.05);
+        }
+
+        /* Skills Section */
+        .skills-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .skill-category {
+            background: rgba(15, 25, 45, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 1.8rem;
+            border: 1px solid rgba(0, 255, 255, 0.15);
+        }
+
+        .skill-category h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            color: #00ffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            background: rgba(0, 255, 255, 0.05);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: #cbd5e6;
+            border: 1px solid rgba(0, 255, 255, 0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-tag:hover {
+            background: rgba(0, 255, 255, 0.2);
+            border-color: #00ffff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        .skill-tag .remove-skill {
+            color: #ff4757;
+            font-size: 0.8rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .skill-tag:hover .remove-skill {
+            opacity: 1;
+        }
+
+        .cert-skill {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.15), rgba(0, 102, 255, 0.15));
+            border-color: #00ffff;
+        }
+
+        /* ----- REFINED NATURAL GALLERY / MY PICTURE ----- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); /* Larger minimum width */
+            gap: 2.5rem; /* Better spacing */
+            margin-bottom: 3rem;
+        }
+
+        .gallery-card {
+            background: rgba(20, 25, 35, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 20px; /* Slightly rounder edges */
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            height: 100%; /* Ensures equal height if text wraps */
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border-color: rgba(0, 255, 255, 0.3); /* Subtle cyan highlight */
+        }
+
+        .image-container {
+            width: 100%;
+            aspect-ratio: 8/ 8; /* Cinematic, professional ratio */
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .gallery-card:hover .gallery-img {
+            transform: scale(1.08); /* Natural, smooth zoom */
+        }
+
+        .image-caption {
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 1.05rem;
+            color: #e6edf3;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            background: rgba(15, 20, 30, 0.8);
+            flex-grow: 1; /* Pushes to bottom, filling empty space evenly */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Certifications Section */
+        .certs-section {
+            background: rgba(15, 25, 45, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .cert-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem;
+            background: rgba(0, 255, 255, 0.05);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .cert-item:hover {
+            background: rgba(0, 255, 255, 0.08);
+            border-color: rgba(0, 255, 255, 0.3);
+            transform: translateX(8px);
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.1);
+        }
+
+        .cert-item i {
+            font-size: 1.8rem;
+            color: #00ffff;
+            background: rgba(0, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 12px;
+        }
+
+        .cert-item h4 {
+            color: #fff;
+            margin-bottom: 0.3rem;
+        }
+
+        .cert-item p {
+            color: #8b9dc3;
+            font-size: 0.85rem;
+        }
+
+        .cert-item .remove-cert {
+            margin-left: auto;
+            color: #ff4757;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s;
+            background: none;
+            padding: 0;
+        }
+
+        .cert-item:hover .remove-cert {
+            opacity: 1;
+        }
+
+        /* Social */
+        .social-section {
+            background: rgba(15, 25, 45, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(0, 255, 255, 0.05);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #00ffff;
+            font-size: 1.3rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .social-link:hover {
+            background: #00ffff;
+            color: #0a0e1a;
+            transform: translateY(-8px) rotate(360deg);
+            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.4);
+        }
+
+        .contact-btn {
+            background: linear-gradient(135deg, #00ffff, #0066ff);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #0a0e1a;
+            margin-top: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.5);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(15px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: rgba(10, 14, 26, 0.95);
+            padding: 2.5rem;
+            border-radius: 24px;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0, 255, 255, 0.05);
+            animation: modalSlideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes modalSlideIn {
+            from { transform: scale(0.7) translateY(50px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .admin-input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 12px;
+            color: white;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .admin-input:focus {
+            outline: none;
+            border-color: #00ffff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .admin-btn {
+            background: linear-gradient(135deg, #00ffff, #0066ff);
+            border: none;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            color: #0a0e1a;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .admin-btn:hover {
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: #5a6e8a;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .profile-header { flex-direction: column; text-align: center; }
+            .admin-panel { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="bg-natural"></div>
+    <div class="bg-overlay"></div>
+
+    <div class="admin-toggle" id="adminToggle">
+        <i class="fas fa-user-shield"></i> Admin Panel
+    </div>
+
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(0, 255, 255, 0.2);">
+            <h2 style="color: #00ffff;"><i class="fas fa-shield-alt"></i> Dashboard</h2>
+            <button class="close-admin" id="closeAdmin" style="background: none; border: none; color: #ff6b6b; font-size: 1.5rem; cursor: pointer;">&times;</button>
+        </div>
+        <div class="admin-section" style="margin-bottom: 2rem;">
+            <h3 style="color: #8b9dc3; margin-bottom: 1rem;"><i class="fas fa-user"></i> Profile</h3>
+            <input type="text" id="adminName" class="admin-input" placeholder="Full Name">
+            <input type="text" id="adminTitle" class="admin-input" placeholder="Title">
+            <input type="text" id="adminLocation" class="admin-input" placeholder="Location">
+            <textarea id="adminBio" class="admin-input" rows="3" placeholder="Bio"></textarea>
+            <button class="admin-btn" id="saveProfileBtn">Save Profile</button>
+        </div>
+        <div class="admin-section" style="margin-bottom: 2rem;">
+            <h3 style="color: #8b9dc3; margin-bottom: 1rem;"><i class="fas fa-database"></i> Data</h3>
+            <button class="admin-btn" id="resetAllBtn" style="background: linear-gradient(135deg, #ff4757, #ff6b6b); margin-bottom: 0.5rem;">Reset All Data</button>
+            <button class="admin-btn" id="exportDataBtn">Export Data (JSON)</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="profile-header" data-aos="fade-up">
+            <div class="profile-image-area">
+                <img id="mainProfileImg" src="/photo/net4.jpg" alt="Profile" class="main-profile-img">
+            </div>
+            <div class="profile-info">
+                <h1 id="displayNameContainer">
+                    <span class="text-content"></span><span class="cursor">|</span>
+                </h1>
+                <div class="title" id="displayTitle">Noun Net -I am Scammer</div>
+                <div class="location"><i class="fas fa-map-marker-alt"></i> <span id="displayLocation">Global / Remote</span></div>
+                <div class="bio-text" id="displayBio">Certified cybersecurity professional with expertise in network security, infrastructure protection, and advanced security operations.</div>
+                <div class="badge-container" id="badgeContainer"></div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card" data-stat="vulns" data-aos="zoom-in" data-aos-delay="100">
+                <div class="edit-icon"><i class="fas fa-pencil-alt"></i></div>
+                <div class="stat-number" id="statVulns">250+</div>
+                <div class="stat-label">Vulnerabilities Found</div>
+            </div>
+            <div class="stat-card" data-stat="incidents" data-aos="zoom-in" data-aos-delay="200">
+                <div class="edit-icon"><i class="fas fa-pencil-alt"></i></div>
+                <div class="stat-number" id="statIncidents">99%</div>
+                <div class="stat-label">Incident Resolution Rate</div>
+            </div>
+            <div class="stat-card" data-stat="networks" data-aos="zoom-in" data-aos-delay="300">
+                <div class="edit-icon"><i class="fas fa-pencil-alt"></i></div>
+                <div class="stat-number" id="statNetworks">100+</div>
+                <div class="stat-label">Networks Secured</div>
+            </div>
+            <div class="stat-card" data-stat="certs" data-aos="zoom-in" data-aos-delay="400">
+                <div class="edit-icon"><i class="fas fa-pencil-alt"></i></div>
+                <div class="stat-number" id="statCerts">7</div>
+                <div class="stat-label">Certifications</div>
+            </div>
+        </div>
+
+        <div class="skills-section">
+            <div class="skill-category" data-aos="fade-right">
+                <h3><i class="fas fa-shield-haltered"></i> Advanced Certifications
+                    <span class="add-skill-btn" onclick="addCertificationSkill()"><i class="fas fa-plus"></i> Add Skill</span>
+                </h3>
+                <div class="skills-list" id="coreSkillsList"></div>
+            </div>
+            <div class="skill-category" data-aos="fade-left">
+                <h3><i class="fas fa-network-wired"></i> Technical Expertise
+                    <span class="add-skill-btn" onclick="addTechnicalSkill()"><i class="fas fa-plus"></i> Add Skill</span>
+                </h3>
+                <div class="skills-list" id="techSkillsList"></div>
+            </div>
+        </div>
+
+        <div class="gallery-section">
+            <h2 class="section-title" data-aos="fade-right"><i class="fas fa-image"></i> My Picture</h2>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+
+        <div class="certs-section" data-aos="fade-up">
+            <h2 class="section-title"><i class="fas fa-certificate"></i> Professional Certifications & Expertise
+                <span class="add-skill-btn" onclick="addCertification()"><i class="fas fa-plus"></i> Add Certification</span>
+            </h2>
+            <div class="certs-grid" id="certsGrid"></div>
+        </div>
+
+        <div class="social-section" data-aos="zoom-in">
+            <h3>Connect & Follow</h3>
+            <div class="social-links">
+                <a href="#" class="social-link" id="linkedinLink"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-link" id="githubLink"><i class="fab fa-github"></i></a>
+                <a href="#" class="social-link" id="twitterLink"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link" id="hacktheboxLink"><i class="fas fa-cube"></i></a>
+                <a href="#" class="social-link" id="tryhackmeLink"><i class="fas fa-terminal"></i></a>
+            </div>
+            <button class="contact-btn" id="contactBtn">
+                <i class="fas fa-envelope"></i> Secure Message
+            </button>
+        </div>
+
+        <footer>
+            <p><i class="fas fa-shield-alt"></i> Securing the digital frontier • Certified Expert • 2024</p>
+        </footer>
+    </div>
+
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" style="float: right; font-size: 1.5rem; cursor: pointer; color: #00ffff;">&times;</span>
+            <h3 style="margin-bottom: 1.5rem; color: #00ffff;"><i class="fas fa-lock"></i> Encrypted Message</h3>
+            <form id="contactForm">
+                <input type="text" id="contactName" class="admin-input" placeholder="Your Name" required>
+                <input type="email" id="contactEmail" class="admin-input" placeholder="Your Email" required>
+                <textarea id="contactMessage" class="admin-input" rows="5" placeholder="Your Secure Message" required></textarea>
+                <button type="submit" class="admin-btn">Send Securely</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true, offset: 50 });
+
+        // Data Store
+        let appData = {
+            profile: {
+                name: "NOUN NET | Cyber Security",
+                title: "Network & Security Specialist",
+                location: "Global / Remote",
+                bio: "Certified cybersecurity professional with expertise in network security, infrastructure protection, and advanced security operations.",
+                badges: ["SNCF", "SPPE", "SISE"]
+            },
+            stats: { vulns: "250+", incidents: "99%", networks: "100+", certs: "7" },
+            certificationSkills: [
+                "SNCF - Security Network Certified Framework",
+                "SPPE - Security Professional & Penetration Expert",
+                "SISE - Security Infrastructure & Systems Engineering",
+                "SEHE - Security Ethical Hacking Expert",
+                "SCAO - Security Compliance & Audit Operations",
+                "SISC - Security Information Systems & Controls",
+                "Windows Server Security"
+            ],
+            techSkills: [
+                "Network Security Architecture",
+                "Firewall Configuration & Management",
+                "Intrusion Detection Systems (IDS/IPS)",
+                "Security Information & Event Management (SIEM)",
+                "Vulnerability Assessment & Penetration Testing",
+                "Incident Response & Forensics",
+                "Cloud Security (AWS, Azure)",
+                "Zero Trust Architecture"
+            ],
+            certifications: [
+                { name: "SNCF", desc: "Security Network Certified Framework", icon: "fas fa-shield-alt" },
+                { name: "SPPE", desc: "Security Professional & Penetration Expert", icon: "fas fa-bug" },
+                { name: "SISE", desc: "Security Infrastructure & Systems Engineering", icon: "fas fa-server" },
+                { name: "SEHE", desc: "Security Ethical Hacking Expert", icon: "fas fa-user-secret" },
+                { name: "SCAO", desc: "Security Compliance & Audit Operations", icon: "fas fa-clipboard-list" },
+                { name: "SISC", desc: "Security Information Systems & Controls", icon: "fas fa-database" },
+                { name: "Windows Server Security", desc: "Active Directory, Group Policy", icon: "fab fa-windows" }
+            ]
+        };
+
+        // Static pictures for the "My Picture" section with Captions
+        let galleryImages = [
+            { img: "/photo/net2.jpg", caption: "Love scam" },
+            { img: "/photo/net.jpg", caption: "Like Scam" },
+            { img: "/photo/net3.jpg", caption: "scam You" },
+            
+            
+        ];
+
+        // Load/Save functions
+        function loadData() {
+            const saved = localStorage.getItem('cyberData');
+            if (saved) appData = JSON.parse(saved);
+            updateUI();
+        }
+
+        function saveData() {
+            localStorage.setItem('cyberData', JSON.stringify(appData));
+        }
+
+        // --- TYPEWRITER (RUN FORWARD / RUN BACKWARD) EFFECT ---
+        let typewriterTimeout;
+        let isDeleting = false;
+        let charIndex = 0;
+
+        function runTypewriterEffect() {
+            const textToType = appData.profile.name;
+            const textDisplay = document.querySelector('#displayNameContainer .text-content');
+            
+            if(!textDisplay) return;
+
+            const currentText = textToType.substring(0, charIndex);
+            textDisplay.textContent = currentText;
+
+            let typeSpeed = 100; // Normal typing speed
+
+            if (!isDeleting && charIndex < textToType.length) {
+                // Typing forward
+                charIndex++;
+            } else if (isDeleting && charIndex > 0) {
+                // Deleting backward
+                charIndex--;
+                typeSpeed = 50; // Deleting is faster
+            } else if (!isDeleting && charIndex === textToType.length) {
+                // Reached the end, pause before deleting
+                isDeleting = true;
+                typeSpeed = 2000; // Wait 2 seconds at the end
+            } else if (isDeleting && charIndex === 0) {
+                // Deleted everything, pause before re-typing
+                isDeleting = false;
+                typeSpeed = 500; // Wait half a second before typing again
+            }
+
+            clearTimeout(typewriterTimeout);
+            typewriterTimeout = setTimeout(runTypewriterEffect, typeSpeed);
+        }
+
+        // Update UI
+        function updateUI() {
+            // Initialize/Restart Text Animation
+            isDeleting = false;
+            charIndex = 0;
+            runTypewriterEffect();
+            
+            document.getElementById('displayTitle').innerText = appData.profile.title;
+            document.getElementById('displayLocation').innerText = appData.profile.location;
+            document.getElementById('displayBio').innerText = appData.profile.bio;
+            
+            document.getElementById('statVulns').innerText = appData.stats.vulns;
+            document.getElementById('statIncidents').innerText = appData.stats.incidents;
+            document.getElementById('statNetworks').innerText = appData.stats.networks;
+            document.getElementById('statCerts').innerText = appData.stats.certs;
+            
+            const badgeContainer = document.getElementById('badgeContainer');
+            badgeContainer.innerHTML = appData.profile.badges.map(b => `<span class="security-badge"><i class="fas fa-shield-alt"></i> ${b}</span>`).join('');
+            
+            const coreList = document.getElementById('coreSkillsList');
+            coreList.innerHTML = appData.certificationSkills.map((skill, idx) => `
+                <span class="skill-tag cert-skill" onclick="showSkillDetail('${skill.split(' - ')[0]}')">
+                    <i class="fas fa-certificate"></i> ${skill}
+                    <i class="fas fa-trash remove-skill" onclick="event.stopPropagation(); removeCertificationSkill(${idx})"></i>
+                </span>
+            `).join('');
+            
+            const techList = document.getElementById('techSkillsList');
+            techList.innerHTML = appData.techSkills.map((skill, idx) => `
+                <span class="skill-tag" onclick="showSkillDetail('${skill}')">
+                    <i class="fas fa-code"></i> ${skill}
+                    <i class="fas fa-trash remove-skill" onclick="event.stopPropagation(); removeTechnicalSkill(${idx})"></i>
+                </span>
+            `).join('');
+            
+            const certsGrid = document.getElementById('certsGrid');
+            certsGrid.innerHTML = appData.certifications.map((cert, idx) => `
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="${(idx % 3) * 100}">
+                    <i class="${cert.icon}"></i>
+                    <div><h4>${cert.name}</h4><p>${cert.desc}</p></div>
+                    <i class="fas fa-trash remove-cert" onclick="removeCertification(${idx})"></i>
+                </div>
+            `).join('');
+            
+            renderGallery();
+            
+            document.getElementById('adminName').value = appData.profile.name;
+            document.getElementById('adminTitle').value = appData.profile.title;
+            document.getElementById('adminLocation').value = appData.profile.location;
+            document.getElementById('adminBio').value = appData.profile.bio;
+        }
+
+        // Add/Remove functions
+        window.addCertificationSkill = () => {
+            Swal.fire({
+                title: 'Add New Certification Skill',
+                input: 'text',
+                inputPlaceholder: 'e.g., CISSP - Certified Information Systems Security Professional',
+                background: '#0a0e1a',
+                color: '#e6edf3',
+                confirmButtonColor: '#00ffff',
+                showCancelButton: true
+            }).then(result => {
+                if (result.isConfirmed && result.value) {
+                    appData.certificationSkills.push(result.value);
+                    saveData();
+                    updateUI();
+                }
+            });
+        };
+
+        window.addTechnicalSkill = () => {
+            Swal.fire({
+                title: 'Add New Technical Skill',
+                input: 'text',
+                inputPlaceholder: 'e.g., Cloud Security (AWS, Azure)',
+                background: '#0a0e1a',
+                color: '#e6edf3',
+                confirmButtonColor: '#00ffff',
+                showCancelButton: true
+            }).then(result => {
+                if (result.isConfirmed && result.value) {
+                    appData.techSkills.push(result.value);
+                    saveData();
+                    updateUI();
+                }
+            });
+        };
+
+        window.addCertification = () => {
+            Swal.fire({
+                title: 'Add New Certification',
+                html: `
+                    <input id="certName" class="swal2-input" placeholder="Certification Name">
+                    <input id="certDesc" class="swal2-input" placeholder="Description">
+                    <select id="certIcon" class="swal2-select">
+                        <option value="fas fa-shield-alt">🛡️ Shield</option>
+                        <option value="fas fa-bug">🐛 Bug</option>
+                        <option value="fas fa-server">🖥️ Server</option>
+                        <option value="fas fa-user-secret">🕵️ Secret</option>
+                        <option value="fas fa-clipboard-list">📋 List</option>
+                        <option value="fas fa-database">💾 Database</option>
+                        <option value="fab fa-windows">🪟 Windows</option>
+                    </select>
+                `,
+                background: '#0a0e1a',
+                color: '#e6edf3',
+                confirmButtonColor: '#00ffff',
+                showCancelButton: true,
+                preConfirm: () => {
+                    const name = document.getElementById('certName').value;
+                    const desc = document.getElementById('certDesc').value;
+                    const icon = document.getElementById('certIcon').value;
+                    if (!name) { Swal.showValidationMessage('Name required'); return false; }
+                    return { name, desc, icon };
+                }
+            }).then(result => {
+                if (result.isConfirmed) {
+                    appData.certifications.push(result.value);
+                    saveData();
+                    updateUI();
+                }
+            });
+        };
+
+        window.removeCertificationSkill = (idx) => {
+            appData.certificationSkills.splice(idx, 1);
+            saveData();
+            updateUI();
+        };
+
+        window.removeTechnicalSkill = (idx) => {
+            appData.techSkills.splice(idx, 1);
+            saveData();
+            updateUI();
+        };
+
+        window.removeCertification = (idx) => {
+            appData.certifications.splice(idx, 1);
+            saveData();
+            updateUI();
+        };
+
+        // Edit stats on click
+        document.querySelectorAll('.stat-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const statKey = card.getAttribute('data-stat');
+                const currentValue = appData.stats[statKey];
+                Swal.fire({
+                    title: 'Edit Statistic',
+                    input: 'text',
+                    inputValue: currentValue,
+                    background: '#0a0e1a',
+                    color: '#e6edf3',
+                    confirmButtonColor: '#00ffff',
+                    showCancelButton: true
+                }).then(result => {
+                    if (result.isConfirmed && result.value) {
+                        appData.stats[statKey] = result.value;
+                        saveData();
+                        updateUI();
+                    }
+                });
+            });
+        });
+
+        // Show skill detail
+        window.showSkillDetail = function(skill) {
+            Swal.fire({
+                title: '🔐 ' + skill,
+                html: `<div style="text-align: left;"><strong>Expertise Level:</strong> Advanced<br><strong>Years Experience:</strong> 5+ years<br><strong>Projects:</strong> 20+ successful implementations</div>`,
+                icon: 'info',
+                background: '#0a0e1a',
+                color: '#e6edf3',
+                confirmButtonColor: '#00ffff'
+            });
+        };
+
+        // Render Natural Gallery
+        function renderGallery() {
+            const galleryGrid = document.getElementById('galleryGrid');
+            galleryGrid.innerHTML = '';
+            galleryImages.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'gallery-card';
+                // Staggered animation
+                const delay = (index % 3) * 150; 
+                card.setAttribute('data-aos', 'fade-up');
+                card.setAttribute('data-aos-delay', delay);
+                
+                // Constructing the natural card layout
+                card.innerHTML = `
+                    <div class="image-container">
+                        <img src="${item.img}" class="gallery-img" alt="${item.caption || 'Security Image'}">
+                    </div>
+                    <div class="image-caption">
+                        ${item.caption || 'Cyber Setup'}
+                    </div>
+                `;
+                galleryGrid.appendChild(card);
+            });
+        }
+
+        // Admin panel logic
+        const adminToggle = document.getElementById('adminToggle');
+        const adminPanel = document.getElementById('adminPanel');
+        const closeAdmin = document.getElementById('closeAdmin');
+        adminToggle.onclick = () => adminPanel.classList.toggle('open');
+        closeAdmin.onclick = () => adminPanel.classList.remove('open');
+
+        document.getElementById('saveProfileBtn').onclick = () => {
+            appData.profile.name = document.getElementById('adminName').value;
+            appData.profile.title = document.getElementById('adminTitle').value;
+            appData.profile.location = document.getElementById('adminLocation').value;
+            appData.profile.bio = document.getElementById('adminBio').value;
+            saveData();
+            updateUI();
+            Swal.fire({ icon: 'success', title: 'Saved!', background: '#0a0e1a', confirmButtonColor: '#00ffff' });
+        };
+
+        document.getElementById('resetAllBtn').onclick = () => {
+            Swal.fire({ title: 'Reset All Data?', icon: 'warning', background: '#0a0e1a', confirmButtonColor: '#ff4757', showCancelButton: true }).then(result => {
+                if (result.isConfirmed) { localStorage.clear(); location.reload(); }
+            });
+        };
+
+        document.getElementById('exportDataBtn').onclick = () => {
+            const exportData = JSON.stringify(appData, null, 2);
+            const blob = new Blob([exportData], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'cybersecurity-portfolio.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        };
+
+        // Social Links dummy redirect
+        const socialUrls = {
+            linkedinLink: 'https://linkedin.com/in/',
+            githubLink: 'https://github.com/',
+            twitterLink: 'https://twitter.com/',
+            hacktheboxLink: 'https://www.hackthebox.com',
+            tryhackmeLink: 'https://tryhackme.com'
+        };
+        Object.keys(socialUrls).forEach(id => {
+            document.getElementById(id).onclick = (e) => {
+                e.preventDefault();
+                window.open(socialUrls[id], '_blank');
+            };
+        });
+
+        // Contact modal logic
+        const contactModal = document.getElementById('contactModal');
+        document.getElementById('contactBtn').onclick = () => contactModal.style.display = 'flex';
+        document.querySelector('.close-modal').onclick = () => contactModal.style.display = 'none';
+        window.onclick = (e) => { if (e.target === contactModal) contactModal.style.display = 'none'; };
+        document.getElementById('contactForm').onsubmit = (e) => {
+            e.preventDefault();
+            contactModal.style.display = 'none';
+            Swal.fire({ icon: 'success', title: 'Message Sent!', background: '#0a0e1a', confirmButtonColor: '#00ffff' });
+            e.target.reset();
+        };
+
+        // Initialize application
+        loadData();
+    </script>
+</body>
+</html>
